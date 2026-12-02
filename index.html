@@ -3,20 +3,87 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>Token Sweater | Advent of AI Slop, day 2</title>
+    <meta
+      name="description"
+      content="An ugly Christmas sweater knitted from your AI coding bill. The more tokens your agents waste, the uglier it gets."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Token Sweater" />
+    <meta
+      property="og:description"
+      content="An ugly Christmas sweater knitted from your AI coding bill. The more tokens your agents waste, the uglier it gets."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Space+Grotesk:wght@400;500;700&display=swap"
+    />
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
     <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
-    <main id="app"></main>
+    <advent-badge day="2" name="Ugly sweater"></advent-badge>
+    <main id="app">
+      <header class="hero">
+        <h1>Token Sweater</h1>
+        <p class="lede">
+          Knitted from your AI coding bill. The more tokens your agents burn, the uglier it gets.
+        </p>
+      </header>
+
+      <section class="studio">
+        <figure class="stage">
+          <canvas id="sweater" aria-label="Your ugly token sweater"></canvas>
+          <figcaption class="verdict">
+            <span id="verdict-label">Questionable</span>
+            <span id="verdict-score">48% ugly</span>
+          </figcaption>
+        </figure>
+
+        <form class="controls" id="controls" autocomplete="off">
+          <label class="slider">
+            <span class="row"><span>AI spend per engineer</span><output id="spend-out">$400/mo</output></span>
+            <input type="range" id="spend" min="0" max="2000" step="25" value="400" />
+          </label>
+          <label class="slider">
+            <span class="row"><span>Wasted tokens</span><output id="waste-out">35%</output></span>
+            <input type="range" id="waste" min="0" max="90" step="1" value="35" />
+          </label>
+          <label class="slider">
+            <span class="row"><span>Agents running in parallel</span><output id="agents-out">3</output></span>
+            <input type="range" id="agents" min="1" max="12" step="1" value="3" />
+          </label>
+
+          <fieldset class="chest">
+            <legend>Knitted across the chest</legend>
+            <div class="lines">
+              <input id="line1" maxlength="9" placeholder="$400/MO" aria-label="First line" />
+              <input id="line2" maxlength="9" placeholder="35% WASTE" aria-label="Second line" />
+            </div>
+            <small>Up to 9 letters a line. Leave empty to knit your numbers.</small>
+          </fieldset>
+
+          <div class="buttons">
+            <button type="button" id="reknit" class="primary">Re-knit</button>
+            <button type="button" id="download">Download PNG</button>
+            <button type="button" id="copy">Copy link</button>
+          </div>
+
+          <p class="stat" id="stat"></p>
+        </form>
+      </section>
+
+      <footer class="foot">
+        Vibe-coded with Claude for
+        <a href="https://advent-of-slop.quesma.com/day/2/">Advent of AI Slop</a>, day 2. Ugliness grows with
+        wasted tokens, spend and parallel agents. No tokens were harmed.
+      </footer>
+    </main>
   </body>
 </html>
